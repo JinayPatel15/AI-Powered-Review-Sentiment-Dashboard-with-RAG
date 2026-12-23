@@ -2,7 +2,7 @@
 
 ## Overview
 
-ReviewPulse is a local full-stack web application for analyzing customer reviews. Users can upload a CSV file of reviews, classify sentiment using a pretrained Transformer model, explore summary charts, and ask natural-language questions grounded in retrieved review excerpts.
+ReviewPulse is a local full-stack web application for analyzing customer reviews. Users can upload a CSV file of reviews, classify sentiment using a pretrained Transformer model, explore summary charts, and ask natural-language questions backed by retrieved review excerpts.
 
 ## Key Features
 
@@ -25,7 +25,7 @@ ReviewPulse is a local full-stack web application for analyzing customer reviews
 1. Start a new session in the dashboard and upload a CSV file (or download the Sample CSV).
 2. The backend validates, deduplicates, and stores the reviews in SQLite, then automatically builds a ChromaDB vector index.
 3. Click **Analyze** to run batched sentiment inference and reveal KPI metrics, trend charts, sentiment split, and product rankings.
-4. Use the **Ask** panel to retrieve the most relevant reviews and, when `GEMINI_API_KEY` is configured, generate a cited answer strictly from those excerpts.
+4. Use the **Ask** panel to retrieve the most relevant reviews and, when `GEMINI_API_KEY` is configured, generate an answer referencing those excerpts.
 
 ## Installation and Setup
 
@@ -40,7 +40,7 @@ ReviewPulse is a local full-stack web application for analyzing customer reviews
 cp .env.example .env
 ```
 
-Set `GEMINI_API_KEY` in `.env` if you want live generated answers in the Ask panel. Without it, the app still returns retrieved review evidence.
+Set `GEMINI_API_KEY` in `.env` if you want generated answers in the Ask panel. Without it, the app returns retrieved review excerpts only.
 
 ### 2. Backend
 
@@ -52,7 +52,11 @@ pip install -r requirements.txt
 uvicorn app.main:app --port 8000
 ```
 
-Once models are cached locally, you can prefix the uvicorn command with `HF_HUB_OFFLINE=1` to skip network checks on startup.
+Once models are cached locally, run with offline mode to skip Hub checks on startup:
+
+```bash
+HF_HUB_OFFLINE=1 uvicorn app.main:app --port 8000
+```
 
 ### 3. Frontend
 
@@ -66,20 +70,29 @@ Open `http://127.0.0.1:5173/`. The Vite dev server proxies `/api` requests to `h
 
 ### Tests
 
+Run backend tests:
+
 ```bash
-cd backend && .venv/bin/python -m pytest -v
-npm --prefix frontend run build
+cd backend
+.venv/bin/python -m pytest -v
+```
+
+Run frontend production build:
+
+```bash
+cd frontend
+npm run build
 ```
 
 ## Performance Highlights
 
-- Sentiment inference optimization (Apple Silicon MPS, length-sorted batching, `torch.inference_mode()`) reduced processing time on 300 real Amazon reviews from `3.467 s` (`86.54 reviews/sec`) to `1.101 s` (`272.41 reviews/sec`), a `68.23%` reduction with identical predicted labels.
-- Tested scaling up to `5,000` reviews in the benchmark script (`520.46 reviews/sec` sentiment, `1,744.41 reviews/sec` indexing, `13.67 ms` mean retrieval latency).
-- Successfully indexed `34,624` real Amazon reviews (`34,848` chunks) in ChromaDB.
+- `68.23%` inference time reduction on 300 benchmark reviews (from `3.467 s` to `1.101 s`, mean of 3 uncached runs)
+- `3.15x` throughput improvement (`86.54` to `272.41 reviews/sec`) using Apple Silicon MPS, length-sorted batching, and `torch.inference_mode()`
+- Identical predicted labels across all `300` benchmark reviews (`300/300` agreement)
 
 ## Limitations
 
-- Designed for local use only; there is no user authentication and background job status is stored in memory.
-- The sentiment model was trained on Twitter data, so nuanced or 3-star mixed product reviews may be misclassified (`63.67%` accuracy and `59.68%` macro F1 on 300 weak rating-derived Amazon review labels).
-- Live answer generation requires a valid `GEMINI_API_KEY`; without it, faithfulness and answer relevancy metrics are not measured.
-- Plain bi-encoder retrieval over large review collections has limited precision (`24.00%` Hit@3 across 25 grounded questions on `34,848` chunks) and searches all indexed reviews in the current session rather than filtering by product.
+- Designed for local use without authentication; background job status is stored in memory.
+- The sentiment model was trained on Twitter data, so nuanced or mixed product reviews may be misclassified.
+- Generated answers depend on `GEMINI_API_KEY` and may still contain inaccuracies or incomplete synthesis despite citation validation; faithfulness is not guaranteed.
+- Retrieval searches all indexed reviews in the current session rather than filtering by product, and plain bi-encoder search can miss relevant reviews in larger collections.
