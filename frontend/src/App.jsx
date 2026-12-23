@@ -10,7 +10,6 @@ import { SentimentSplitCard } from "@/components/SentimentSplitCard";
 import { AskPanel } from "@/components/AskPanel";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { Footer } from "@/components/Footer";
-import { useTheme } from "@/hooks/useTheme";
 import { useStats } from "@/hooks/useStats";
 import { useTrends } from "@/hooks/useTrends";
 import { useProducts } from "@/hooks/useProducts";
@@ -24,7 +23,6 @@ import {
 } from "@/lib/api";
 
 export default function App() {
-  useTheme();
   const [selectedProduct, setSelectedProduct] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
 

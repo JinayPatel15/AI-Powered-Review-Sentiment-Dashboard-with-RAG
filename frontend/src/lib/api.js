@@ -121,20 +121,6 @@ const MOCK_SOURCES = [
 // Public API functions
 // -----------------------------
 
-export async function getHealth() {
-  if (USE_MOCK) {
-    await MOCK_DELAY(150);
-    return {
-      status: "ok",
-      database: "ok",
-      review_count: 717,
-      model_id: "cardiffnlp/twitter-roberta-base-sentiment-latest",
-      embedding_model_id: "sentence-transformers/all-MiniLM-L6-v2",
-    };
-  }
-  return requestJson("/api/health");
-}
-
 // Adapts GET /api/analytics -> { total, analyzed, counts, percentages, products }
 export async function getStats(product = "") {
   if (USE_MOCK) {
