@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.local
+
+# Environment & local data
+.env
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# External review text dumps
+evaluation/data/sentiment_labels.csv
+evaluation/outputs/sentiment_predictions.csv
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

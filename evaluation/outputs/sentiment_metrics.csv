@@ -1,0 +1,5 @@
+scope,label,precision,recall,f1_score,support,accuracy
+macro,all,0.6301,0.6367,0.5968,300,0.6367
+class,negative,0.6991,0.7900,0.7418,100,
+class,neutral,0.5897,0.2300,0.3309,100,
+class,positive,0.6014,0.8900,0.7177,100,

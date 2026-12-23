@@ -1,0 +1,26 @@
+question_id,question,answer_status,context_precision,context_recall,faithfulness,answer_relevancy,retrieved_review_ids,answer,ground_truth
+q01,How does battery life compare to Nook and audiobooks on this tablet?,no_api_key,0.3333,1.0,,,169;9509;15739,,Excellent battery life and works better than the Nook with audiobooks; lets users switch Kindle books from reads to listens.
+q02,Why did someone buy the 8 inch Amazon Fire tablet for their husband?,no_api_key,0.0,0.0,,,12323;13514;10324,,Purchased so he has a bigger screen than just his phone.
+q03,Were there any issues charging and setting up the Kindles for grandsons?,no_api_key,0.3333,1.0,,,204;9743;14015,,Had them charged and set up right away with no issues.
+q04,How easy is it to connect to WiFi and read in bright places?,no_api_key,0.3333,1.0,,,77;20761;14524,,"Easy setup and WiFi connection, great viewing area, and easy to read in bright places."
+q05,How well does the tablet integrate with Alexa?,no_api_key,0.0,0.0,,,34047;9071;23065,,Alexa integration works well and more info about Alexa requests shows up automatically on the tablet.
+q06,What did a reviewer say about the tablet speakers and storage space?,no_api_key,0.3333,1.0,,,514;16346;6028,,Excellent quality speakers and screen with lots of storage space.
+q07,What apps did a traveler want to explore further for music and scheduling?,no_api_key,0.0,0.0,,,12866;3720;27011,,"Apps for contact management, interactive calendars, and music storage and use."
+q08,How does the tablet help parents monitor kids and prevent unwanted app purchases?,no_api_key,0.3333,1.0,,,100;16285;10693,,Offers parental controls to monitor kids and prevent unwanted app purchases.
+q09,What activities can an older father easily do on his first tablet?,no_api_key,0.0,0.0,,,14280;17368;21817,,Watch movies and play a few games.
+q10,How suitable is the tablet for downloading and reading books?,no_api_key,0.0,0.0,,,10565;20069;28779,,Perfect for downloading and reading books with a nice bright screen and perfect size.
+q11,Why did a buyer purchase the extended warranty on the replacement tablet?,no_api_key,0.0,0.0,,,16095;9132;15880,,Bought to replace a previous one that had physical damage; no warranty issues or claims so far.
+q12,Is the Kindle Fire lightweight and convenient to carry around?,no_api_key,0.0,0.0,,,15699;5595;6992,,"Yes, it is lightweight and convenient to take with you, used mostly as a simple ereader."
+q13,Where do the special offers ads appear on the tablet?,no_api_key,0.0,0.0,,,6179;10112;6103,,The special offers are only on the lock screen.
+q14,How much of the 16 GB storage is usable for apps and can you expand with an SD card?,no_api_key,0.0,0.0,,,32056;790;1540,,"Only 6 GB of the 16 GB is available for apps, though you can add an SD card."
+q15,What did a satisfied customer say about the Kindle camera quality?,no_api_key,0.0,0.0,,,2371;21547;3587,,"The camera could be better, though overall the reviewer is happy with the purchase."
+q16,Can the tablet pair with a Bluetooth keyboard for word processing?,no_api_key,0.0,0.0,,,15749;14186;5301,,"Yes, paired with a Bluetooth keyboard for word processing on a larger screen."
+q17,How did Amazon battery life compare when running a remote music server?,no_api_key,0.0,0.0,,,29544;10574;29071,,"Much better battery life than a similarly priced tablet that died in an hour, with nice image quality."
+q18,Is this inexpensive tablet good for Netflix and kids app games?,no_api_key,0.0,0.0,,,10014;8676;8025,,Great for Netflix and some app games and inexpensive enough not to worry about kids handling it.
+q19,What helped keep the tablet safe for a 5 year old?,no_api_key,0.0,0.0,,,8840;909;6996,,Found a case that allows the 5 year old to keep it safe.
+q20,What makes the tablet convenient for carrying a library while traveling?,no_api_key,0.0,0.0,,,4555;17656;4409,,"Preloaded Kindle reading app, expandable with other apps, carries library, games, and productivity apps in a small footprint."
+q21,What feature helped a reviewer having trouble seeing clearly?,no_api_key,0.0,0.0,,,20742;19167;19586,,Extra screen size and changing the color of the fonts and background helped immensely.
+q22,Is the tablet worth the price point for e-reading on the go?,no_api_key,0.0,0.0,,,4574;4034;3908,,"Yes, great for e-reading on the go, lightweight, and worth the purchase for the price point."
+q23,Why did a customer return the tablet the next day?,no_api_key,0.0,0.0,,,18221;10542;4684,,It did not have some of the features they were looking for.
+q24,Who received the tablet as a Christmas gift and how did they react?,no_api_key,0.0,0.0,,,4420;9210;7488,,"In-laws, husband, and uncle loved it and how easy it is to use."
+q25,Why did a reviewer give 4 stars instead of 5 regarding freezing?,no_api_key,0.3333,1.0,,,1179;32123;328,,Sometimes the unit freezes out of nowhere after reading news articles or watching Prime/Netflix.

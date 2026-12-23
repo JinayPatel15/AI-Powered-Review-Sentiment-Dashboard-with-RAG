@@ -1,0 +1,6 @@
+num_reviews,sentiment_device,embedding_device,sentiment_time_s,sentiment_rps,indexing_time_s,indexing_rps,query_latency_mean_ms,query_latency_p95_ms,rss_memory_mb
+100,mps,mps,0.402,248.92,0.457,218.72,102.79,173.84,643.1
+500,mps,mps,0.908,550.8,0.251,1995.43,7.23,9.74,660.1
+1000,mps,mps,1.811,552.22,0.518,1929.64,7.37,8.37,675.8
+2500,mps,mps,4.54,550.6,1.465,1706.52,9.95,12.66,702.2
+5000,mps,mps,9.607,520.46,2.866,1744.41,13.67,17.97,743.9

@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Warm off-white minimal SaaS palette */
+  :root {
+    --background: 48 24% 96%;       /* #F7F6F2 */
+    --foreground: 90 8% 15%;        /* #252822 */
+
+    --card: 0 0% 100%;              /* #FFFFFF */
+    --card-foreground: 90 8% 15%;   /* #252822 */
+
+    --popover: 0 0% 100%;           /* #FFFFFF */
+    --popover-foreground: 90 8% 15%;
+
+    /* Muted olive green primary #647653 */
+    --primary: 91 17% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Warm subtle surface */
+    --secondary: 50 16% 93%;        /* #EFEEE9 */
+    --secondary-foreground: 90 8% 15%;
+
+    --muted: 50 14% 92%;
+    --muted-foreground: 78 6% 36%;  /* accessible contrast > 6:1 */
+
+    /* Terracotta accent #C47B63 */
+    --accent: 15 45% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 15 48% 44%;      /* deeper terracotta for AA text contrast */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 48 16% 86%;           /* #E1DFD6 */
+    --input: 48 14% 82%;
+    --ring: 91 17% 39%;
+    --radius: 0.5rem;               /* consistent 8px corner radius */
+
+    /* Muted, distinct semantic chart colors */
+    --positive: 91 17% 39%;         /* olive #647653 */
+    --neutral: 54 6% 52%;           /* warm stone #8C8B82 */
+    --negative: 15 45% 58%;         /* terracotta #C47B63 */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    background-color: #f7f6f2;
+    color: #252822;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Manrope", "DM Sans", system-ui, sans-serif;
+    color: #252822;
+  }
+}
+
+@layer components {
+  /* Crisp flat white SaaS card with subtle border and 8px radius */
+  .surface-card {
+    @apply rounded-lg border border-border bg-card;
+    box-shadow: 0 1px 2px rgba(37, 40, 34, 0.03);
+  }
+}
+
+/* Numerical alignment with IBM Plex Mono */
+.metric-num {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
